@@ -1,0 +1,19 @@
+{
+  "workbench.startupEditor": "none",
+  "workbench.editorAssociations": {},
+  "files.associations": {
+    "CLAUDE.md": "markdown"
+  },
+  "markdown.preview.openMarkdownLinks": "inEditor",
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "CLAUDE.md": "AGENTS.md, .cursorrules"
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "tailwindCSS.experimental.classRegex": [
+    ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+  ]
+}
