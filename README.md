@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Peel Excavation Services — Website
 
-## Getting Started
+## How to start the website locally
 
-First, run the development server:
+Open Terminal, paste this, press Enter:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+cd "/Users/arjan/Library/CloudStorage/OneDrive-UniversityofGuelph/CLAUDE PRACTICE/WEBSITE PRACTICE/PEEL EXCAVATION SERVICES" && npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open your browser and go to: **http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To stop the server: press `Ctrl + C` in Terminal.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Folder map — what everything is
 
-To learn more about Next.js, take a look at the following resources:
+```
+PEEL EXCAVATION SERVICES/
+│
+├── README.md              ← You are here. Your guide to the project.
+├── CLAUDE.md              ← Instructions for Claude (AI). Don't edit.
+│
+├── src/                   ← ALL YOUR WEBSITE CODE LIVES HERE
+│   ├── app/
+│   │   ├── page.tsx       ← The home page. Add sections here.
+│   │   ├── layout.tsx     ← Wraps every page (fonts, background colour)
+│   │   └── globals.css    ← Global styles and brand colours
+│   │
+│   └── components/
+│       ├── sections/      ← Each section of the website (Hero, Navbar, etc.)
+│       │   └── Hero.tsx   ← The hero section with the video background
+│       └── ui/            ← Buttons and form components (auto-generated)
+│
+├── public/                ← Images, videos, and other media files
+│   └── excavation.mp4     ← Your hero background video
+│
+│
+│  --- CONFIG FILES (required by Next.js — do not move or delete) ---
+│
+├── package.json           ← List of all installed libraries
+├── tsconfig.json          ← TypeScript settings
+├── next.config.ts         ← Next.js settings
+├── components.json        ← ShadCN UI settings
+├── eslint.config.mjs      ← Code style rules
+├── postcss.config.mjs     ← Required for Tailwind CSS to work
+└── next-env.d.ts          ← Auto-generated TypeScript helper (ignore)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## The simple rule
 
-## Deploy on Vercel
+> If you want to change the website → go into **`src/`**
+> If you want to add a photo or video → go into **`public/`**
+> Everything else at the root → config, leave it alone
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Libraries installed
+
+| Library | What it does |
+|---|---|
+| Next.js | The framework that runs the website |
+| Tailwind CSS | Styling with simple class names |
+| ShadCN/UI | Pre-built buttons, forms, etc. |
+| Framer Motion | Smooth entrance animations |
+| GSAP | Advanced scroll animations (coming soon) |
+| Three.js / R3F | 3D graphics in the browser (coming soon) |
+| Spline | Drag-and-drop 3D scenes (coming soon) |
+
+---
+
+## Business info
+
+- **Phone:** (647) 501-9444
+- **Email:** contracta2172@outlook.com
+- **Area:** Mississauga · Brampton · Caledon, Ontario
