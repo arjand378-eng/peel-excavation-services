@@ -1,11 +1,9 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -70,15 +68,18 @@ function ServiceRow({
   index: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const imgWrapperRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const isReversed = index % 2 !== 0;
 
   useEffect(() => {
-    if (!imgRef.current) return;
+    if (!imgWrapperRef.current) return;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        imgRef.current,
+        imgWrapperRef.current,
         { yPercent: -8 },
         {
           yPercent: 8,
@@ -93,6 +94,7 @@ function ServiceRow({
       );
     });
     return () => ctx.revert();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -107,15 +109,20 @@ function ServiceRow({
     >
       {/* Image */}
       <div className="relative overflow-hidden aspect-[4/3] md:aspect-auto md:min-h-[480px]">
-        <img
-          ref={imgRef}
-          src={service.image}
-          alt={service.name}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover scale-[1.2]"
+        <div
+          ref={imgWrapperRef}
+          className="absolute inset-0 scale-[1.2]"
           style={{ filter: service.filter }}
-        />
+        >
+          <Image
+            src={service.image}
+            alt={`${service.name} services in Peel Region, Ontario`}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
+            loading="lazy"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-6 left-6">
           <span className="font-mono text-amber-400/60 text-xs tracking-[0.3em]">

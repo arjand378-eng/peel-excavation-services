@@ -18,7 +18,8 @@ export default function Hero() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
+          poster="/images/IMG_8778.JPG"
         />
 
         {/* Layered overlays for depth and text legibility */}

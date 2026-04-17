@@ -1,3 +1,4 @@
+// Server component — no browser APIs used
 const navLinks = [
   { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
